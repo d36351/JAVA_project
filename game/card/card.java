@@ -10,18 +10,24 @@ public class card {
     String getColorName() {
         switch(color) {
             case 0:
-                return "space";
-            case 1:
                 return "heart";
+            case 1:
+                return "diamond";
             case 2:
                 return "club";
             case 3:
-                return "diamond";
+                return "spade";
             default:
                 return "Unknown";
         }
     }
-    String getCardsName(){
-        return getColorName()  + value;
+    int[] getCardsPosition(){
+        int actpos=(value+14)%13;
+        float originpanelWidth=923f;
+        float originpanelHeight=380f;
+        int[] position = new int[2];
+        position[0] = (int)(actpos*(originpanelWidth / 13));
+        position[1] = (int)(color*originpanelHeight / 4);
+        return position;
     }
 }
