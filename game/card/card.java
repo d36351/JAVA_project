@@ -30,4 +30,5 @@ public class card {
         position[1] = (int)(color*originpanelHeight / 4);
         return position;
     }
+    
 }
