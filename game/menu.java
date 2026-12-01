@@ -8,13 +8,22 @@ public class menu {
 
     public menu() {
         frame = new JFrame("Main Menu");
-        startButton = new JButton("Start Game");
-        startButton.addActionListener(e -> {
-            test_get_card_img game = new test_get_card_img();
+        JButton newGameButton = new JButton("New Game");
+        newGameButton.addActionListener(e -> {
+            game_start game = new game_start(0);
             frame.dispose(); 
         });
         
         //跳至遊戲本體
+
+        JButton continueButton = new JButton("Continue");
+        continueButton.addActionListener(e -> {
+            game_start game = new game_start(1);
+            frame.dispose(); 
+        });
+        //
+
+
         exitButton = new JButton("Exit");
         exitButton.addActionListener(e -> System.exit(0));
         //結束運行
@@ -27,7 +36,10 @@ public class menu {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BoxLayout(frame.getContentPane(), BoxLayout.Y_AXIS));
         //
-        frame.add(startButton);
+        frame.add(newGameButton);
+        if(new gameBuffer_read().isGameStarted()){
+            frame.add(continueButton);
+        }
         frame.add(settingButton);
         frame.add(exitButton);
         //

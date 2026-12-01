@@ -1,5 +1,5 @@
 package game;
-import game.card.card;
+import game.object.card;
 public class main {
     public static void main(String[] args) {
         game.menu menu = new game.menu();
