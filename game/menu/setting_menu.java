@@ -1,13 +1,13 @@
-package game;
+package game.menu;
 import javax.swing.*;
 
 
 public class setting_menu {
-    public setting_menu() {
+    public setting_menu(int option) {
         JFrame frame = new JFrame("Settings Menu");
         JButton backButton = new JButton("Back");
         backButton.addActionListener(e -> {
-            menu menu = new menu();
+            main_menu menu = new main_menu();
             frame.dispose();
         });
         //

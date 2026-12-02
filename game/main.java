@@ -2,7 +2,7 @@ package game;
 import game.object.card;
 public class main {
     public static void main(String[] args) {
-        game.menu menu = new game.menu();
+        game.menu.main_menu menu = new game.menu.main_menu();
 
 
         card card1 = new card(0, 1);
