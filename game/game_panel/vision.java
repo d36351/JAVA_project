@@ -1,11 +1,10 @@
 package game.game_panel;
 import game.menu.main_menu;
-import java.awt.BorderLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 
 public class vision {
-     JFrame frame = new JFrame("Game Vision");
+     static JFrame frame = new JFrame("Game Vision");
     public void gameVision(){
         
         JButton backButton = new JButton("Back");
@@ -17,7 +16,10 @@ public class vision {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocation(100,100);
         frame.setSize(500, 500);
+        //
+        frame.add(new GamePanel());
         frame.setVisible(true);
+        
         
         //game start
     }

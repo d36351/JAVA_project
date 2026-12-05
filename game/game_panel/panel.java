@@ -1,8 +1,9 @@
+
 package game.game_panel;
-import javax.swing.*;
-import java.awt.*;
-import game.menu.setting_menu;
 import game.menu.main_menu;
+import game.menu.setting_menu;
+import java.awt.*;
+import javax.swing.*;
 public class panel {
     Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -15,19 +16,24 @@ public class panel {
         JButton backButton = new JButton("Exit");
         backButton.addActionListener(e -> {
             //main_menu menu = new main_menu();
+            GamePanel.paused=true;
             closeOption();
             
         });
         JButton settingsButton = new JButton("Settings");
         settingsButton.addActionListener(e -> {
             new setting_menu(1);
+            
             //closeOption();
         });
         JLabel label = new JLabel("Score: 0");
         JLabel label2 = new JLabel("Health: 100");
+        JPanel panel=new JPanel();
+        panel.add(label);
+        panel.add(label2);
+        frame.add(panel);
         frame.add(settingsButton, BorderLayout.NORTH);
-        frame.add(label);
-        frame.add(label2);
+   
         frame.add(backButton, BorderLayout.SOUTH);
         
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -51,13 +57,17 @@ public class panel {
             game_start.gameClose();
             optionFrame.dispose();
         });
+
         ResumeButton.addActionListener(e -> {
             optionFrame.dispose();
+            GamePanel.paused=false;
+            restartFrame();
         });
+
         RestartButton.addActionListener(e -> {
             game_start.gameClose();
-            new game_start(0);
             optionFrame.dispose();
+            new game_start(0);
         });
         optionFrame.setLayout(new BoxLayout(optionFrame.getContentPane(), BoxLayout.Y_AXIS));
         
@@ -68,4 +78,8 @@ public class panel {
         optionFrame.setVisible(true);
         
     }
+    public void restartFrame (){
+        GamePanel.restartFrame();
+    }
+    
 }
