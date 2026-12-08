@@ -1,6 +1,9 @@
 //AI未審查
 package game.object;
 
+import game.object.Bullets.Bullet;
+import game.object.Bullets.Bullets1;
+import game.object.Bullets.Bullets2;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
@@ -10,21 +13,42 @@ public class BulletManager {
     public ArrayList<Bullet> bullets = new ArrayList<>();
 
     // 新增子彈
-    public void addBullet(String type,int x, int y,int vx, int vy) {
-        if (type.equals("player")) {
+    public void addBullet(int type,int x, int y,int vx, int vy,int w,int h,int d,Color cl) {
+            Color c=cl;
             System.out.println("bullet added");
-            Bullet bullet = new Bullet(
+            Bullet bullet;
+        switch (type) {
+            case 0:
+                
+                bullet= new Bullets1(
                  // X座標隨機生成在螢幕寬度範圍內
                 x, y, // 初始位置
                 vx, vy, // 速度
-                5, 10, // 尺寸
+                w, h,
+                d, // 尺寸
                 1, // 傷害
-                Color.YELLOW // 顏色
-            );
-            System.out.println("Bullet created at: (" + bullet.getX() + ", " + bullet.getY() + ")");
-            bullets.add(bullet);
-
+                c // 顏色
+                );
+                bullets.add(bullet);
+                break;
+            case 1:
+                 bullet = new Bullets2(
+                 // X座標隨機生成在螢幕寬度範圍內
+                x, y, // 初始位置
+                vx, vy, // 速度
+                w, h,
+                d, // 尺寸
+                1, // 傷害
+                c // 顏色
+                );
+                bullets.add(bullet);
+                break;
+            default:
+                throw new AssertionError();
         }
+            
+
+        
     }
     // 更新所有子彈
     public void update(int screenWidth, int screenHeight) {
@@ -54,4 +78,5 @@ public class BulletManager {
     public ArrayList<Bullet> getBullets() {
         return bullets;
     }
+    
 }

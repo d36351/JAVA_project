@@ -10,10 +10,10 @@ public class player {
     private int healthPower =100;
     private int shootingGap=10;
     private int shootingCoolDown =0;
-    private int shootingLevel=0;
+    private int shootingLevel=2;
     private final int width = 40;
     private final int height = 40;
-
+    private BulletManager b=null;
     private final int normalSpeed = 5;
     private final int slowSpeed = 2;
 
@@ -58,7 +58,7 @@ public void update(int screenWidth, int screenHeight) {
     if (down) dy += 1;
     if (left) dx -= 1;
     if (right) dx += 1;
-
+    if(isShooting()){shoot();}
     // 計算向量長度
     double length = Math.sqrt(dx * dx + dy * dy);
 
@@ -109,5 +109,15 @@ public void update(int screenWidth, int screenHeight) {
     public int getShootingLevel(){
 
         return shootingLevel;
+    }
+    public void shoot(){
+        int sl=Math.min(2,getShootingLevel());
+        int s= Math.min(Math.max(1,getShootingLevel()-1),5);
+        for(int i=0;i<2*(sl)+1;i++){
+                b.addBullet(0, getX() + 20, getY(),(i-sl) , -10,3+2*s,3+2*s,Math.powExact(-1, i),Color.BLUE);
+           } 
+    }
+    public void getBulletManger(BulletManager bb){
+        b=bb;
     }
 }

@@ -1,10 +1,6 @@
 //AI已審查
-package game.object;
+package game.object.Bullets;
 import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import javax.imageio.ImageIO;
 
 public class Bullet {
 
@@ -24,9 +20,11 @@ public class Bullet {
     protected int damage;
     protected Color color;
 
+    protected int dir=1;
+
     // 是否存活
     protected boolean active = true;
-
+    public Bullet(){}
     public Bullet(
         double x,
         double y,
@@ -35,6 +33,7 @@ public class Bullet {
         int width,
         int height,
         int damage,
+        int d,
         Color color
     ) {
         this.x = x;
@@ -45,34 +44,29 @@ public class Bullet {
 
         this.width = width;
         this.height = height;
-
+        this.dir=d;
         this.damage = damage;
         this.color = color;
     }
 
     // 更新位置
     public void update() {
-        x += vx;
-        y += vy;
-        if(x < 0 || x > 480 || y < 0 || y > 640) {
-            active = false;
-        }
-        if (!active) {
-            this.destroy();//release
-        }
-       
+        movent();
+    }
+    protected void movent(){
+
     }
 
     // 繪製子彈
     public void draw(Graphics2D g2) {
         
            
-        g2.setColor(color);
-        g2.fillRect((int)x, (int)y, width, height);
+        
     
         
     }
-    private static BufferedImage bulletImage;
+
+  /*   private static BufferedImage bulletImage;
 
 static {
     try {
@@ -82,7 +76,7 @@ static {
     } catch (IOException e) {
         e.printStackTrace();
     }
-}
+}*/
 
     // 碰撞判定範圍
     public Rectangle getBounds() {
@@ -124,4 +118,8 @@ static {
     public double getY() {
         return y;
     }
+    public    boolean isBulletSourceEnemy(){
+        return false;
+    }
+    
 }

@@ -1,20 +1,29 @@
 //AI已審查
 package game.game_panel;
 import game.object.BulletManager;
+import game.object.EnemyManager;
 import game.object.player;
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.event.ActionEvent;
+import javax.swing.AbstractAction;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 
 public class GamePanel extends JPanel {
     static int width = 480;
     static int height = 640;
     static boolean paused = false;
-  
+    
     private int score=0;
-    private player player;
+    public player player;
     public BulletManager bulletManager = new BulletManager();
+    public EnemyManager enemyManager= new EnemyManager();
     private Timer timer;
 
     public GamePanel() {
@@ -23,8 +32,11 @@ public class GamePanel extends JPanel {
         setBackground(Color.BLACK);
         setFocusable(true);
 
+        enemyManager.getBulletManger(bulletManager);
+        
         player = new player(200, 400);
-
+        player.getBulletManger(bulletManager);
+        enemyManager.addEnemy(0,0,0,"123");
         // 鍵盤輸入
         
 
@@ -47,19 +59,10 @@ public class GamePanel extends JPanel {
         
         // 更新玩家
         bulletManager.update(getWidth(), getHeight());
+        enemyManager.update();
+        enemyManager.checkBulletCollision(bulletManager);
         player.update(getWidth(), getHeight());
-        if (player.isShooting()) {
-            switch (player.getShootingLevel()) {
-                case 0:
-                    bulletManager.addBullet("player", player.getX() + 20, player.getY(), 0, -10);
-                    break;
-                
-                default:
-                    throw new AssertionError();
-            }
-            
-        }
-
+        
         // 射擊狀態
         if (player.isShooting()) {
             // TODO: BulletManager 射擊邏輯
@@ -74,6 +77,7 @@ public class GamePanel extends JPanel {
         Graphics2D g2 = (Graphics2D) g;
         bulletManager.draw(g2);
         // 繪製玩家
+        enemyManager.draw(g2);
         player.draw(g2);
     }
     public void pause(){
@@ -135,4 +139,5 @@ public  void setupKeyBindings() {
         });
 
     }
+    
 }
