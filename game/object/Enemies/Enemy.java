@@ -7,7 +7,7 @@ public class Enemy {
     protected  int x, y;
     protected  int width = 40;
     protected  int height = 40;
-    private int hp = 1;
+    protected  int hp = 10;
     protected  int speed = 2;
     String EnemyType;
     protected  int diType;
@@ -26,7 +26,7 @@ public class Enemy {
     }
     public void update() {
         if (isDead()){
-            
+
         }
         movment();
     }

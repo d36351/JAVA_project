@@ -15,7 +15,7 @@ public class BulletManager {
     // 新增子彈
     public void addBullet(int type,int x, int y,int vx, int vy,int w,int h,int d,Color cl) {
             Color c=cl;
-            System.out.println("bullet added");
+            //System.out.println("bullet added");
             Bullet bullet;
         switch (type) {
             case 0:

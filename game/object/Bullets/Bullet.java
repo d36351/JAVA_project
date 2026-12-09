@@ -121,5 +121,9 @@ static {
     public    boolean isBulletSourceEnemy(){
         return false;
     }
+    public void remove(){
+        destroy();
+        
+    }
     
 }

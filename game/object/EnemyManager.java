@@ -26,7 +26,7 @@ public class EnemyManager {
 
     public void draw(Graphics2D g2) {
         for (Enemy enemy : enemies) {
-            System.out.println(".()");
+            
             enemy.draw(g2);
         }
     }
@@ -77,7 +77,7 @@ public class EnemyManager {
         }
 
         if (enemy.isDead()) {
-            System.err.println("123");
+            
             enemyIt.remove();
         }
     }

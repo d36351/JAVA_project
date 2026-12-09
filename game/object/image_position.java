@@ -11,7 +11,7 @@ public class image_position {
         try {
              MainImg= ImageIO.read(new File("assets/image/setting_buttons.png"));
         } catch (IOException e) {
-            System.out.println("Error: Unable to load card image.");
+            //System.out.println("Error: Unable to load card image.");
             e.printStackTrace();
         }
         switch (imageName) {

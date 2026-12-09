@@ -2,8 +2,9 @@
 package game.object;
 
 
+import game.object.Bullets.Bullet;
 import java.awt.*;
-
+import java.util.Iterator;
 public class player {
     
     private int x, y;
@@ -61,7 +62,7 @@ public void update(int screenWidth, int screenHeight) {
     if(isShooting()){shoot();}
     // 計算向量長度
     double length = Math.sqrt(dx * dx + dy * dy);
-
+    getDamge();
     // 正規化
     if (length != 0) {
         dx /= length;
@@ -90,8 +91,8 @@ public void update(int screenWidth, int screenHeight) {
 
         // 低速模式顯示判定點
         if (slow) {
-            g2.setColor(Color.WHITE);
-            g2.fillOval(x + 17, y + 17, 6, 6);
+            g2.setColor(Color.RED);
+            g2.fillOval(x + 17, y + 17, 8, 8);
         }
     }
   
@@ -119,5 +120,29 @@ public void update(int screenWidth, int screenHeight) {
     }
     public void getBulletManger(BulletManager bb){
         b=bb;
+    }
+    public void getDamge(){
+        Iterator<Bullet> bulletIt = b.getBullets().iterator();
+        while (bulletIt.hasNext()) {
+
+            Bullet bullet = bulletIt.next();
+
+            if (getBounds().intersects(bullet.getBounds())&&bullet.isBulletSourceEnemy()) {
+
+                healthPower-=bullet.getDamage();
+                System.out.println(healthPower);
+
+                // 子彈命中後移除
+                bulletIt.remove();
+
+                break;
+            }
+        }
+    }
+    public Rectangle getBounds() {
+        return new Rectangle(x+17, y+17, 8, 8);
+    }
+    public boolean  isDead(){
+        return healthPower<=0;
     }
 }

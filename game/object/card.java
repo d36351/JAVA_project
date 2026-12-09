@@ -1,25 +1,24 @@
 package game.object;
-import javax.swing.*;
 import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
-
 import java.io.File;
 import java.io.IOException;
+import javax.imageio.ImageIO;
+import javax.swing.*;
 public class card {
     int color;
     int value;
     final int originpanelWidth=923;
     final int originpanelHeight=380;
     public card(int color, int value) {
-        System.out.println("Creating card with color: " + color + " and value: " + value);
+        //System.out.println("Creating card with color: " + color + " and value: " + value);
         this.color = color;
         this.value = value;
         if(color<0||color>3){
-            System.out.println("Error: Invalid color value. Color must be between 0 and 3.");
+            //System.out.println("Error: Invalid color value. Color must be between 0 and 3.");
             color=0;
         }
         if(value<1||value>13){
-            System.out.println("Error: Invalid value. Value must be between 1 and 13.");
+            //System.out.println("Error: Invalid value. Value must be between 1 and 13.");
             value=1;
         }
     }
@@ -52,7 +51,7 @@ public class card {
         try {
             cardImage = ImageIO.read(new File("assets/image/card_basic.png"));
         } catch (IOException e) {
-            System.out.println("Error: Unable to load card image.");
+            //System.out.println("Error: Unable to load card image.");
             e.printStackTrace();
         }
         int[] pos = getCardsPosition();

@@ -4,7 +4,7 @@ public class Enemies1 extends Enemy{
     int restBullet=3;
     int attackGap=20;
     public  Enemies1(int x, int y,int d){
-        System.out.println(" 1");
+        
         super(x,y,d);
         EnemyType="enm1";
     }
@@ -16,12 +16,12 @@ public class Enemies1 extends Enemy{
             atk();
         }
         x+=diType;
-        y+=speed;
+        y+=1;
     }
 
     @Override 
     public void draw(Graphics2D g2){
-        System.out.println("12");
+        
         g2.setColor(Color.RED);
         g2.fillRect((int)x, (int)y, width, height);
     }

@@ -51,7 +51,7 @@ public class Bullets2 extends Bullet{
     }
     @Override 
     public void draw(Graphics2D g2){
-        System.out.println(".(1)");
+        //System.out.println(".(1)");
         g2.setColor(color);
         g2.fillRect((int)x, (int)y, width, height);
     }
