@@ -8,7 +8,7 @@ import java.util.Iterator;
 public class player {
     
     private int x, y;
-    private int healthPower =100;
+    public  int healthPower =100;
     private int shootingGap=10;
     private int shootingCoolDown =0;
     private int shootingLevel=2;

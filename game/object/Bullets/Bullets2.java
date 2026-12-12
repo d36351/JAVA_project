@@ -23,7 +23,7 @@ public class Bullets2 extends Bullet{
         width = w;
         height = h;
         dir=di;
-        damage = d;
+        damage = 50;
         color = c;
     }
     @Override 

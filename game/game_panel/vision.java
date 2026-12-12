@@ -4,7 +4,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 
 public class vision {
-     static JFrame frame = new JFrame("Game Vision");
+    static JFrame frame = new JFrame("Game Vision");
     public void gameVision(){
         
         JButton backButton = new JButton("Back");
