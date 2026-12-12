@@ -3,7 +3,7 @@ import game.config.gameData;
 public class gameBuffer_read {
     public boolean isGameStarted(){
         //check game buffer is empty or not
-        return false;
+        return true;
     };
     public gameData init_game(){
         gameData data = new gameData();
