@@ -16,8 +16,9 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 public class GamePanel extends JPanel {
-    static int width = 480;
-    static int height = 640;
+    private boolean active =true;
+    static int width = 1600;
+    static int height = 1200;
     static boolean paused = false;
     
     private int score=0;
@@ -27,6 +28,7 @@ public class GamePanel extends JPanel {
     private Timer timer;
 
     public GamePanel() {
+        active=true;
         setupKeyBindings();
         setPreferredSize(new Dimension(width, height));
         setBackground(Color.BLACK);
@@ -56,17 +58,22 @@ public class GamePanel extends JPanel {
     }
 
     private void updateGame() {
-        
-        // 更新玩家
-        bulletManager.update(getWidth(), getHeight());
+        if(active==true){
+            bulletManager.update(getWidth(), getHeight());
         enemyManager.update();
         enemyManager.checkBulletCollision(bulletManager);
         player.update(getWidth(), getHeight());
         
         // 射擊狀態
-        if (player.isShooting()) {
-            // TODO: BulletManager 射擊邏輯
+        if(player.isDead()){
+            endgame();
         }
+
+
+
+        }
+        // 更新玩家
+        
     }
 
     @Override
@@ -138,6 +145,30 @@ public  void setupKeyBindings() {
             vision.frame.requestFocusInWindow();
         });
 
+    }
+    private  void endgame(){
+        int i=GameEnd.end(vision.frame);
+        switch (i) {
+
+        case 0: // Restart
+            System.out.println("Restart");
+            break;
+
+        case 1: // Main Menu
+            System.out.println("Main Menu");
+            game_start.gameClose();
+            //GamePanel();
+            active=false;
+            remove(this);
+            break;
+
+        case 2: // Exit
+            System.exit(0);
+            break;
+
+        default:
+            break;
+    }
     }
     
 }

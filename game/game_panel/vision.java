@@ -1,16 +1,17 @@
 package game.game_panel;
 
 import game.menu.main_menu;
-import java.awt.BorderLayout;
-import java.awt.Color; // 1. 匯入 Color 類別
-import javax.swing.JButton;
+import java.awt.Color;
+import javax.swing.JButton; // 1. 匯入 Color 類別
 import javax.swing.JFrame;
 
 public class vision {
+
     // 保留 main 的 static 宣告，確保 visionClose() 或其他靜態方法能順利存取同一個視窗實例
     static JFrame frame = new JFrame("Game Vision");
 
     public void gameVision() {
+
         JButton backButton = new JButton("Back");
         backButton.addActionListener(e -> {
             main_menu menu = new main_menu();

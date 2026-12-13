@@ -12,6 +12,7 @@ public class Bullets1 extends Bullet {
         int d,
         Color c
     ) {
+        damage = 100;
         x = a;
         y = b;
 
@@ -21,7 +22,7 @@ public class Bullets1 extends Bullet {
         width = w;
         height = h;
         dir=di;
-        damage = d;
+        
         color = c;
     }
     @Override 
@@ -29,12 +30,13 @@ public class Bullets1 extends Bullet {
         x += vx;
         y += vy;
         
-        if(x < 0 || x > 480 || y < 0 || y > 640) {
+        if(x < 0 || x > 1600 || y < 0 || y > 1200) {
             active = false;
         }
         if (!active) {
             destroy();//release
         }
+        damage=100;
     }
     @Override 
     public void draw(Graphics2D g2){
