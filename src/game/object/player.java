@@ -23,7 +23,7 @@ public class player {
     private final int normalSpeed = 5;
     private final int slowSpeed = 3;
     public boolean isBomb=false;
-    public int mhp=10000;
+    public int mhp=100;
     private boolean up, down, left, right;
     private boolean slow;
     private boolean shooting;

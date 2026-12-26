@@ -13,7 +13,7 @@ public class EnemineSpawn  {
     int[] stage = {0,100,1100,2100,3500,4600,6000,9500,13000,15000,17500,20000};
     
     public  EnemineSpawn(){
-        cliker=stage[11];
+        cliker=stage[0];
         for (int i = 0; i < 9; i++) {
             spawnTable.add(new add(stage[1]+i*100,0,50,50," ",1));
             spawnTable.add(new add(stage[1]+i*100,0,width,50," ",-1));

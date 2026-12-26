@@ -33,7 +33,7 @@ public class GamePanel extends JPanel {
     public  Timer timer;
     EnemineSpawn espw=new EnemineSpawn();
     public GamePanel() {
-        score=10000;
+        score=0;
         paused = false;
         active=true;
         setupKeyBindings();

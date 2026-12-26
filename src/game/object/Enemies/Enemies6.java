@@ -113,7 +113,7 @@ public class Enemies6 extends Enemy{
             if(hp>=9000){
                 g=50;
             }else{
-                g=100;
+                g=75;
             }
             if(attackGap4<=g&&attackGap4%5==0){
                 Random rand = new Random(); 
@@ -148,7 +148,7 @@ public class Enemies6 extends Enemy{
 
                 }
                 if(attackGap5<=0){
-                    attackGap5=50;
+                    attackGap5=150;
                 }
                 attackGap5--;
             }
